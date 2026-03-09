@@ -28,9 +28,7 @@ public class Cuenta {
     @Column(nullable = false)
     private Boolean estado;
 
-    @Column(nullable = false)
-    private Long clienteId;
-
-    @OneToMany(mappedBy = "cuenta", cascade = CascadeType.ALL)
-    private List<Movimiento> movimientos;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cliente_id", nullable = false)
+    private Cliente cliente;
 }
