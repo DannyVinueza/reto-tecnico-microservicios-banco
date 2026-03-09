@@ -1,0 +1,1450 @@
+{
+  "info": {
+    "_postman_id": "94801306-c124-40be-9098-6d83168d2fe7",
+    "name": "Reto Tecnico Java SpringBoot - Danny Vinueza",
+    "description": "Colección de pruebas para el reto tecnico para el puesto de Desarrollador Backend Java Spring Boot.\n\nPostulante: Danny Vinueza",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26764278"
+  },
+  "item": [
+    {
+      "name": "Microservicio Clientes",
+      "item": [
+        {
+          "name": "1. Crear Cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Jose Lema\",\n    \"genero\": \"H\",\n    \"edad\": 21,\n    \"identificacion\": \"123456789\",\n    \"direccion\": \"Otavalo sn y principal\",\n    \"telefono\": \"098254785\",\n    \"contrasenia\": \"1234\",\n    \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "{{url_base_clientes}}/clientes",
+              "host": [
+                "{{url_base_clientes}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "1. Crear Cliente 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nombre\": \"Jose Lema\",\n    \"genero\": \"H\",\n    \"edad\": 21,\n    \"identificacion\": \"123456789\",\n    \"direccion\": \"Otavalo sn y principal\",\n    \"telefono\": \"098254785\",\n    \"contrasenia\": \"1234\",\n    \"estado\": true\n}"
+                },
+                "url": {
+                  "raw": "{{url_base_clientes}}/clientes",
+                  "host": [
+                    "{{url_base_clientes}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 08 Mar 2026 04:51:39 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": 201,\n    \"message\": \"Cliente creado correctamente\",\n    \"data\": {\n        \"clienteid\": 1,\n        \"direccion\": \"Otavalo sn y principal\",\n        \"edad\": 21,\n        \"estado\": true,\n        \"genero\": \"H\",\n        \"identificacion\": \"123456789\",\n        \"nombre\": \"Jose Lema\",\n        \"telefono\": \"098254785\"\n    }\n}"
+            },
+            {
+              "name": "1. Crear Cliente 400",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nombre\": \"Jose Lema\",\n    \"genero\": \"H\",\n    \"edad\": 1,\n    \"identificacion\": \"123456789\",\n    \"direccion\": \"Otavalo sn y principal\",\n    \"telefono\": \"098254785\",\n    \"contrasenia\": \"1234\",\n    \"estado\": true\n}"
+                },
+                "url": {
+                  "raw": "{{url_base_clientes}}/clientes",
+                  "host": [
+                    "{{url_base_clientes}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 08 Mar 2026 04:59:14 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": 400,\n    \"message\": \"Error de validación en los datos enviados\",\n    \"data\": {\n        \"edad\": \"El cliente debe ser mayor de edad\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "2. Obtener Todos los Clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_base_clientes}}/clientes",
+              "host": [
+                "{{url_base_clientes}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "2. Obtener Todos los Clientes 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base_clientes}}/clientes",
+                  "host": [
+                    "{{url_base_clientes}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 08 Mar 2026 04:53:55 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": 200,\n    \"message\": \"Clientes obtenidos exitosamente\",\n    \"data\": [\n        {\n            \"clienteid\": 1,\n            \"direccion\": \"Otavalo sn y principal\",\n            \"edad\": 21,\n            \"estado\": true,\n            \"genero\": \"H\",\n            \"identificacion\": \"123456789\",\n            \"nombre\": \"Jose Lema\",\n            \"telefono\": \"098254785\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "3. Obtener Cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_base_clientes}}/clientes/1",
+              "host": [
+                "{{url_base_clientes}}"
+              ],
+              "path": [
+                "clientes",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "3. Obtener Cliente por ID 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base_clientes}}/clientes/1",
+                  "host": [
+                    "{{url_base_clientes}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 08 Mar 2026 04:54:45 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": 200,\n    \"message\": \"Cliente obtenido exitosamente\",\n    \"data\": {\n        \"clienteid\": 1,\n        \"direccion\": \"Otavalo sn y principal\",\n        \"edad\": 21,\n        \"estado\": true,\n        \"genero\": \"H\",\n        \"identificacion\": \"123456789\",\n        \"nombre\": \"Jose Lema\",\n        \"telefono\": \"098254785\"\n    }\n}"
+            },
+            {
+              "name": "3. Obtener Cliente por ID 404",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base_clientes}}/clientes/2",
+                  "host": [
+                    "{{url_base_clientes}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    "2"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 08 Mar 2026 04:55:30 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": 404,\n    \"message\": \"Cliente no econtrado con ID: 2\",\n    \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "4. Actualizar Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Jose Hector Lema\",\n    \"genero\": \"H\",\n    \"edad\": 21,\n    \"identificacion\": \"123456789\",\n    \"direccion\": \"Amazonas y NNUU\",\n    \"telefono\": \"098254785\",\n    \"contrasenia\": \"5678\",\n    \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "{{url_base_clientes}}/clientes/1",
+              "host": [
+                "{{url_base_clientes}}"
+              ],
+              "path": [
+                "clientes",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "4. Actualizar Cliente 200",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nombre\": \"Jose Hector Lema\",\n    \"genero\": \"H\",\n    \"edad\": 21,\n    \"identificacion\": \"123456789\",\n    \"direccion\": \"Amazonas y NNUU\",\n    \"telefono\": \"098254785\",\n    \"contrasenia\": \"5678\",\n    \"estado\": true\n}"
+                },
+                "url": {
+                  "raw": "{{url_base_clientes}}/clientes/1",
+                  "host": [
+                    "{{url_base_clientes}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 08 Mar 2026 04:57:11 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": 200,\n    \"message\": \"Cliente actualizado correctamente\",\n    \"data\": {\n        \"clienteid\": 1,\n        \"direccion\": \"Amazonas y NNUU\",\n        \"edad\": 21,\n        \"estado\": true,\n        \"genero\": \"H\",\n        \"identificacion\": \"123456789\",\n        \"nombre\": \"Jose Hector Lema\",\n        \"telefono\": \"098254785\"\n    }\n}"
+            },
+            {
+              "name": "4. Actualizar Cliente 404",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nombre\": \"Jose Hector Lema\",\n    \"genero\": \"H\",\n    \"edad\": 21,\n    \"identificacion\": \"123456789\",\n    \"direccion\": \"Amazonas y NNUU\",\n    \"telefono\": \"098254785\",\n    \"contrasenia\": \"5678\",\n    \"estado\": true\n}"
+                },
+                "url": {
+                  "raw": "{{url_base_clientes}}/clientes/1",
+                  "host": [
+                    "{{url_base_clientes}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    "1"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 08 Mar 2026 04:58:00 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": 404,\n    \"message\": \"Cliente no encontrado por ID: 2\",\n    \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "5. Eliminar Cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_base_clientes}}/clientes/1",
+              "host": [
+                "{{url_base_clientes}}"
+              ],
+              "path": [
+                "clientes",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "5. Eliminar Cliente 200",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base_clientes}}/clientes/1",
+                  "host": [
+                    "{{url_base_clientes}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 08 Mar 2026 04:59:45 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": 200,\n    \"message\": \"Cliente eliminado correctamete\",\n    \"data\": null\n}"
+            },
+            {
+              "name": "5. Eliminar Cliente 404",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base_clientes}}/clientes/1",
+                  "host": [
+                    "{{url_base_clientes}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    "1"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 08 Mar 2026 05:00:09 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": 404,\n    \"message\": \"Cliente no encontrado con ID: 2\",\n    \"data\": null\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Microservicio Cuentas",
+      "item": [
+        {
+          "name": "Cuenta",
+          "item": [
+            {
+              "name": "1. Crear Cuenta",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"numeroCuenta\": \"478758\",\n    \"tipoCuenta\": \"Ahorro\",\n    \"saldoInicial\": 2000,\n    \"estado\": true,\n    \"clienteId\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{url_base_cuentas}}/cuentas",
+                  "host": [
+                    "{{url_base_cuentas}}"
+                  ],
+                  "path": [
+                    "cuentas"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "1. Crear Cuenta 201",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"numeroCuenta\": \"478758\",\n    \"tipoCuenta\": \"Ahorro\",\n    \"saldoInicial\": 2000,\n    \"estado\": true,\n    \"clienteId\": 1\n}"
+                    },
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/cuentas",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "cuentas"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 09 Mar 2026 01:41:58 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 201,\n    \"message\": null,\n    \"data\": {\n        \"clienteId\": 1,\n        \"estado\": true,\n        \"id\": 1,\n        \"numeroCuenta\": \"478758\",\n        \"saldoInicial\": 2000,\n        \"tipoCuenta\": \"Ahorro\"\n    }\n}"
+                },
+                {
+                  "name": "1. Crear Cuenta 404",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"numeroCuenta\": \"478758\",\n    \"tipoCuenta\": \"Ahorro\",\n    \"saldoInicial\": 2000,\n    \"estado\": true,\n    \"clienteId\": 1\n}"
+                    },
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/cuentas",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "cuentas"
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 08 Mar 2026 23:56:20 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 404,\n    \"message\": \"Ya existe una cuenta con el número: 478758\",\n    \"data\": null\n}"
+                }
+              ]
+            },
+            {
+              "name": "2. Obtener Todas Las Cuentas Copy",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base_cuentas}}/cuentas",
+                  "host": [
+                    "{{url_base_cuentas}}"
+                  ],
+                  "path": [
+                    "cuentas"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "2. Obtener Todas Las Cuentas 200",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/cuentas",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "cuentas"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 08 Mar 2026 23:52:00 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 200,\n    \"message\": \"Cuentas obtenidas exitosamente\",\n    \"data\": [\n        {\n            \"clienteId\": 1,\n            \"estado\": true,\n            \"id\": 3,\n            \"numeroCuenta\": \"478758\",\n            \"saldoInicial\": 2000,\n            \"tipoCuenta\": \"Ahorro\"\n        }\n    ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "3. Obtener Cuenta por ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base_cuentas}}/cuentas/3",
+                  "host": [
+                    "{{url_base_cuentas}}"
+                  ],
+                  "path": [
+                    "cuentas",
+                    "3"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "3. Obtener Cuenta por ID 200",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/cuentas/3",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "cuentas",
+                        "3"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 08 Mar 2026 23:55:06 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 200,\n    \"message\": \"Cuenta obtenida exitosamente\",\n    \"data\": {\n        \"clienteId\": 1,\n        \"estado\": true,\n        \"id\": 3,\n        \"numeroCuenta\": \"478758\",\n        \"saldoInicial\": 2000,\n        \"tipoCuenta\": \"Ahorro\"\n    }\n}"
+                },
+                {
+                  "name": "3. Obtener Cuenta por ID 404",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/cuentas/4",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "cuentas",
+                        "4"
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 08 Mar 2026 23:57:39 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 404,\n    \"message\": \"Cuenta no encontrada con ID: 4\",\n    \"data\": null\n}"
+                }
+              ]
+            },
+            {
+              "name": "4. Actualizar Cuenta",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"numeroCuenta\": \"478758\",\n    \"tipoCuenta\": \"Corriente\",\n    \"saldoInicial\": 2000,\n    \"estado\": true,\n    \"clienteId\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{url_base_cuentas}}/cuentas/1",
+                  "host": [
+                    "{{url_base_cuentas}}"
+                  ],
+                  "path": [
+                    "cuentas",
+                    "1"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "4. Actualizar Cuenta 200",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"numeroCuenta\": \"478758\",\n    \"tipoCuenta\": \"Corriente\",\n    \"saldoInicial\": 3000,\n    \"estado\": true,\n    \"clienteId\": 1\n}"
+                    },
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/cuentas/1",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "cuentas",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 09 Mar 2026 01:43:37 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 200,\n    \"message\": \"Cuenta actualizada correctamente\",\n    \"data\": {\n        \"clienteId\": 1,\n        \"estado\": true,\n        \"id\": 1,\n        \"numeroCuenta\": \"478758\",\n        \"saldoInicial\": 3000,\n        \"tipoCuenta\": \"Corriente\"\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "5. Eliminar Cuenta",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base_cuentas}}/cuentas/3",
+                  "host": [
+                    "{{url_base_cuentas}}"
+                  ],
+                  "path": [
+                    "cuentas",
+                    "3"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "5. Eliminar Cuenta 200",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/cuentas/3",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "cuentas",
+                        "3"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 08 Mar 2026 23:58:43 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 200,\n    \"message\": \"Cuenta eliminidad correctamente\",\n    \"data\": null\n}"
+                },
+                {
+                  "name": "5. Eliminar Cuenta 404",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/cuentas/1",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "cuentas",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 08 Mar 2026 23:59:03 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 404,\n    \"message\": \"Cuenta no econtrada con ID: 1\",\n    \"data\": null\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Movimientos",
+          "item": [
+            {
+              "name": "6. Registrar Deposito Inicial",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"valor\": 100,\n    \"cuentaId\": 4\n}"
+                },
+                "url": {
+                  "raw": "{{url_base_cuentas}}/movimientos",
+                  "host": [
+                    "{{url_base_cuentas}}"
+                  ],
+                  "path": [
+                    "movimientos"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "6. Registrar Deposito Inicial 200",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"valor\": 100,\n    \"cuentaId\": 1\n}"
+                    },
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/movimientos",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "movimientos"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 09 Mar 2026 01:45:33 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 201,\n    \"message\": \"Transacción realizada satisfactoriamente\",\n    \"data\": {\n        \"cliente\": null,\n        \"estadoCuenta\": true,\n        \"fecha\": \"2026-03-08T20:45:33.9075857\",\n        \"numeroCuenta\": \"478758\",\n        \"saldo\": 3100,\n        \"tipoCuenta\": \"Corriente\",\n        \"tipoMovimiento\": \"Depósito\",\n        \"valor\": 100\n    }\n}"
+                },
+                {
+                  "name": "6. Registrar Deposito Inicial 404",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"valor\": 100,\n    \"cuentaId\": 1\n}"
+                    },
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/movimientos",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "movimientos"
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 09 Mar 2026 00:00:34 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 404,\n    \"message\": \"Cuenta no encontrada\",\n    \"data\": null\n}"
+                }
+              ]
+            },
+            {
+              "name": "7. Registrar Retiro",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"valor\": -1000,\n    \"cuentaId\": 4\n}"
+                },
+                "url": {
+                  "raw": "{{url_base_cuentas}}/movimientos",
+                  "host": [
+                    "{{url_base_cuentas}}"
+                  ],
+                  "path": [
+                    "movimientos"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "7. Registrar Retiro 200",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"valor\": -1000,\n    \"cuentaId\": 1\n}"
+                    },
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/movimientos",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "movimientos"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 09 Mar 2026 01:47:26 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 201,\n    \"message\": \"Transacción realizada satisfactoriamente\",\n    \"data\": {\n        \"cliente\": null,\n        \"estadoCuenta\": true,\n        \"fecha\": \"2026-03-08T20:47:26.7968417\",\n        \"numeroCuenta\": \"478758\",\n        \"saldo\": 2100,\n        \"tipoCuenta\": \"Corriente\",\n        \"tipoMovimiento\": \"Retiro\",\n        \"valor\": -1000\n    }\n}"
+                },
+                {
+                  "name": "7. Registrar Retiro 404",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"valor\": -1000000,\n    \"cuentaId\": 4\n}"
+                    },
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/movimientos",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "movimientos"
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 09 Mar 2026 00:02:13 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 404,\n    \"message\": \"Saldo no disponible\",\n    \"data\": null\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Reporte",
+          "item": [
+            {
+              "name": "8. Generar Reporte de Movimientos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base_cuentas}}/reportes?fechaInicio=2024-01-01&fechaFin=2026-12-31&cliente=4",
+                  "host": [
+                    "{{url_base_cuentas}}"
+                  ],
+                  "path": [
+                    "reportes"
+                  ],
+                  "query": [
+                    {
+                      "key": "fechaInicio",
+                      "value": "2024-01-01"
+                    },
+                    {
+                      "key": "fechaFin",
+                      "value": "2026-12-31"
+                    },
+                    {
+                      "key": "cliente",
+                      "value": "4"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "8. Generar Reporte de Movimientos 200",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{url_base_cuentas}}/reportes?fechaInicio=2024-01-01&fechaFin=2026-12-31&cliente=1",
+                      "host": [
+                        "{{url_base_cuentas}}"
+                      ],
+                      "path": [
+                        "reportes"
+                      ],
+                      "query": [
+                        {
+                          "key": "fechaInicio",
+                          "value": "2024-01-01"
+                        },
+                        {
+                          "key": "fechaFin",
+                          "value": "2026-12-31"
+                        },
+                        {
+                          "key": "cliente",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 09 Mar 2026 02:17:37 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": 200,\n    \"message\": \"Reporte generado exitosamente\",\n    \"data\": [\n        {\n            \"cliente\": \"Jose Lema\",\n            \"estado\": true,\n            \"fecha\": \"08/03/2026\",\n            \"movimiento\": 100,\n            \"numeroCuenta\": \"478758\",\n            \"saldoDisponible\": 3100,\n            \"saldoInicial\": 3000,\n            \"tipo\": \"Corriente\"\n        },\n        {\n            \"cliente\": \"Jose Lema\",\n            \"estado\": true,\n            \"fecha\": \"08/03/2026\",\n            \"movimiento\": -1000,\n            \"numeroCuenta\": \"478758\",\n            \"saldoDisponible\": 2100,\n            \"saldoInicial\": 3100,\n            \"tipo\": \"Corriente\"\n        }\n    ]\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "url_base_clientes",
+      "value": ""
+    },
+    {
+      "key": "url_base_cuentas",
+      "value": ""
+    }
+  ]
+}
