@@ -1,11 +1,13 @@
 package com.reto.clientes.service;
 
+import com.reto.clientes.config.RabbitMQConfig;
 import com.reto.clientes.dto.ClienteRequestDTO;
 import com.reto.clientes.dto.ClienteResponseDTO;
 import com.reto.clientes.entity.Cliente;
 import com.reto.clientes.mapper.ClienteMapper;
 import com.reto.clientes.repository.ClienteRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,6 +20,8 @@ public class ClienteServiceImpl implements ClienteService{
 
     private final ClienteRepository clienteRepository;
     private final ClienteMapper clienteMapper;
+
+    private final RabbitTemplate rabbitTemplate;
     @Override
     @Transactional(readOnly = true)
     public List<ClienteResponseDTO> obtenerTodos() {
@@ -38,10 +42,21 @@ public class ClienteServiceImpl implements ClienteService{
     @Override
     @Transactional
     public ClienteResponseDTO crear(ClienteRequestDTO clienteDTO) {
+        if(clienteRepository.findByIdentificacion(clienteDTO.getIdentificacion()).isPresent()){
+            throw new RuntimeException("Ya existe un cliente con la indentificación: " + clienteDTO.getIdentificacion());
+        }
+
         Cliente cliente = clienteMapper.toEntity(clienteDTO);
         Cliente clienteAGuardar = clienteRepository.save(cliente);
+        ClienteResponseDTO responseDTO = clienteMapper.toDTO(clienteAGuardar);
 
-        return clienteMapper.toDTO(clienteAGuardar);
+        rabbitTemplate.convertAndSend(
+                RabbitMQConfig.EXCHANGE_NAME,
+                RabbitMQConfig.ROUTING_KEY_CREADO,
+                responseDTO
+        );
+
+        return responseDTO;
     }
 
     @Override
